@@ -1,0 +1,16 @@
+import traceback
+from rest_framework.views import exception_handler
+from rest_framework.response import Response
+
+
+def custom_exception_handler(exc, context):
+    response = exception_handler(exc, context)
+
+    if response is not None:
+        return response
+
+    traceback.print_exc()  
+    return Response(
+        {'error': 'Something went wrong on our side. Please try again.'},
+        status=500,
+    )
